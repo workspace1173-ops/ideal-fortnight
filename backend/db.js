@@ -15,7 +15,7 @@ db.exec(`
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
 
-  CREATE TABLE IF NOT EXISTS hour_entries (
+  CREATE TABLE IF NOT EXISTS hours (
     id TEXT PRIMARY KEY,
     user_id TEXT NOT NULL,
     date DATE NOT NULL,
@@ -29,8 +29,8 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS goals (
     id TEXT PRIMARY KEY,
     user_id TEXT NOT NULL,
-    weekly_minutes INTEGER NOT NULL,
-    is_active BOOLEAN DEFAULT 1,
+    weekly_goal_minutes INTEGER NOT NULL,
+    active BOOLEAN DEFAULT 1,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
   );
